@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@layer base {
+  @font-face {
+    font-family: 'Cinzel';
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap');
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #1a1410;
+  overflow-x: hidden;
+}
+
+/* Custom medieval styling variables */
+:root {
+  --color-parchment: #e8d7bd;
+  --color-charcoal: #2a2422;
+  --color-dark-brown: #3d322b;
+  --color-bronze: #8b6914;
+  --color-gold: #b8933c;
+  --color-muted-gold: #9a7d2f;
+}
+
+/* Parchment texture background */
+.texture-parchment {
+  background-image: 
+    linear-gradient(to bottom, rgba(40, 35, 30, 0.9), rgba(30, 25, 20, 0.95)),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px
+    );
+}
+
+/* Stone texture */
+.texture-stone {
+  background-image:
+    linear-gradient(to bottom, rgba(20, 18, 16, 0.95), rgba(30, 25, 20, 0.95)),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.02) 10px,
+      rgba(255, 255, 255, 0.02) 20px
+    );
+}
+
+/* Leather texture */
+.texture-leather {
+  background-image:
+    linear-gradient(to bottom right, rgba(45, 38, 32, 0.95), rgba(35, 30, 25, 0.95)),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.1) 3px,
+      rgba(0, 0, 0, 0.1) 6px
+    );
+}
+
+/* Medieval panel borders */
+.medieval-border {
+  border: 2px solid var(--color-bronze);
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.5),
+    0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.medieval-border-thick {
+  border: 4px solid var(--color-bronze);
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.6),
+    0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+/* Engraved effect */
+.engraved {
+  text-shadow: 
+    0 1px 0 rgba(0, 0, 0, 0.8),
+    0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Panel corner decorations */
+.corner-decoration::before,
+.corner-decoration::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-muted-gold);
+}
+
+.corner-decoration::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-decoration::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Checkbox medieval style */
+.checkbox-medieval {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-bronze);
+  background: rgba(20, 18, 16, 0.8);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkbox-medieval:hover {
+  border-color: var(--color-gold);
+  background: rgba(30, 25, 20, 0.9);
+}
+
+.checkbox-medieval.checked {
+  background: rgba(139, 105, 20, 0.3);
+  border-color: var(--color-gold);
+}
+
+.checkbox-medieval.checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-gold);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Button medieval style */
+.button-medieval {
+  background: linear-gradient(to bottom, rgba(60, 50, 40, 0.9), rgba(40, 35, 30, 0.9));
+  border: 3px solid var(--color-bronze);
+  color: var(--color-gold);
+  padding: 12px 40px;
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.button-medieval:hover {
+  border-color: var(--color-gold);
+  color: var(--color-parchment);
+  box-shadow: 
+    inset 0 0 25px rgba(0, 0, 0, 0.4),
+    0 4px 16px rgba(139, 105, 20, 0.4);
+}
+
+.button-medieval:active {
+  transform: translateY(2px);
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.7),
+    0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.button-medieval:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 18, 16, 0.6);
+  border-left: 1px solid var(--color-bronze);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-dark-brown), var(--color-charcoal));
+  border: 1px solid var(--color-bronze);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--color-bronze), var(--color-dark-brown));
+}
